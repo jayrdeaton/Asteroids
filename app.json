@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Asteroids",
+    "slug": "Asteroids",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "asteroids",
+    "platforms": ["ios", "android", "web"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.jayrdeaton.Asteroids",
+      "entitlements": {
+        "com.apple.security.application-groups": ["group.com.infinitetoken.tastic"]
+      }
+    },
+    "android": {
+      "predictiveBackGestureEnabled": false,
+      "package": "com.jayrdeaton.Asteroids"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": ["expo-router", "expo-status-bar", "@tastic/edge-guard"],
+    "runtimeVersion": {
+      "policy": "fingerprint"
+    },
+    "extra": {
+      "router": {}
+    },
+    "owner": "jayrdeaton"
+  }
+}
