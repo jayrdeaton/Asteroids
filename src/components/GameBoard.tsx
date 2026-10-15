@@ -16,7 +16,7 @@ interface Props {
 function asteroidPath(radius: number, polygonSeed: number): SkPath {
   const rand = seededRandom(polygonSeed)
   const points = 10
-  const path = Skia.Path.Make()
+  const path = Skia.PathBuilder.Make()
   for (let i = 0; i <= points; i += 1) {
     const angle = (i / points) * Math.PI * 2
     const r = radius * (0.72 + rand() * 0.32)
@@ -26,7 +26,7 @@ function asteroidPath(radius: number, polygonSeed: number): SkPath {
     else path.lineTo(x, y)
   }
   path.close()
-  return path
+  return path.detach()
 }
 
 function AsteroidShape({ asteroid }: { asteroid: AsteroidState }) {
@@ -41,13 +41,13 @@ function AsteroidShape({ asteroid }: { asteroid: AsteroidState }) {
 }
 
 function shipPath(radius: number): SkPath {
-  const path = Skia.Path.Make()
+  const path = Skia.PathBuilder.Make()
   path.moveTo(0, -radius)
   path.lineTo(radius * 0.7, radius * 0.8)
   path.lineTo(0, radius * 0.4)
   path.lineTo(-radius * 0.7, radius * 0.8)
   path.close()
-  return path
+  return path.detach()
 }
 
 function ShipShape({ ship, tick }: { ship: ShipState; tick: number }) {

@@ -21,7 +21,8 @@
       "bundler": "metro",
       "output": "single"
     },
-    "plugins": ["expo-router", "expo-status-bar", "@tastic/edge-guard"],
+    "plugins": ["expo-router", "expo-status-bar", "@tastic/edge-guard",
+      "./plugins/withSceneDelegate"],
     "runtimeVersion": {
       "policy": "fingerprint"
     },
