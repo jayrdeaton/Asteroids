@@ -22,7 +22,9 @@ npm start              # Expo dev server
 npm run client          # Expo dev server (dev client build)
 ```
 
-Always run `npm run lint` before finishing any task. This is an app (`"private": true`, no publish scripts) — `verify` doesn't include a build step. `build`/`update` route through `@rific/updater`'s `rific-updater-build`/`rific-updater-update` bins, same mechanic as the rest of the fleet (see `../Expo-Updater/.claude/CLAUDE.md`).
+Always run `npm run lint` before finishing any task. This is an app (`"private": true`, no publish scripts) — `verify` doesn't include a build step.
+
+**Builds and OTA updates:** the `build` and `update` scripts are plain `eas build` and `eas update`, with profiles in `eas.json` (`development`, `preview`, `production`). Pass the profile through, e.g. `npm run build -- --profile preview` or `npm run update -- --branch production --environment production --message "..."`. Nothing in them runs `verify`, so run `npm run verify` first. They used to be `@rific/updater`'s `rific-updater-build`/`rific-updater-update` bins, which @rific/updater 0.7.0 removed; the package stays for its OTA update hook.
 
 ## Tooling
 
