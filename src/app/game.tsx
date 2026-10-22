@@ -1,18 +1,13 @@
 import { useSettledWindowDimensions } from '@tastic/core'
-import { SkiaGate } from '@tastic/hud/skia-gate'
 import { router, useLocalSearchParams } from 'expo-router'
 import { useMemo } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { Button, Text } from 'react-native-paper'
 
+import GameBoardHost from '@/components/GameBoardHost'
 import ShipControls from '@/components/ShipControls'
 import type { GameMode, MatchOutcome } from '@/engine/types'
 import { useAsteroidsGameState } from '@/hooks/useAsteroidsGameState'
-
-// Only one SkiaGate/WithSkiaWeb instance for this whole screen — GameBoard composes the starfield
-// directly inside its own Canvas (see GameBoard.tsx / Starfield.tsx). Two simultaneous instances
-// crash on web.
-const getGameBoard = () => import('@/components/GameBoard')
 
 const COLORS = { 1: '#4fd1ff', 2: '#ff6b6b' }
 
@@ -29,7 +24,8 @@ export default function Game() {
 
   return (
     <View style={styles.fill}>
-      <SkiaGate getComponent={getGameBoard} componentProps={{ state, width, height, seed: 2 }} />
+      {/* The only Skia host on this screen: GameBoard draws the starfield inside its own Canvas (see GameBoard.tsx / Starfield.tsx). */}
+      <GameBoardHost state={state} width={width} height={height} seed={2} />
 
       <View style={styles.hud} pointerEvents='none'>
         {mode === 'competitive' ? (

@@ -1,16 +1,15 @@
 import { useSettledWindowDimensions } from '@tastic/core'
-import { SkiaGate } from '@tastic/hud/skia-gate'
 import { router } from 'expo-router'
 import { StyleSheet, View } from 'react-native'
 import { Button, Text } from 'react-native-paper'
 
-const getSpaceBackground = () => import('@/components/SpaceBackground')
+import SpaceBackgroundHost from '@/components/SpaceBackgroundHost'
 
 export default function Index() {
   const { width, height } = useSettledWindowDimensions()
   return (
     <View style={styles.fill}>
-      <SkiaGate getComponent={getSpaceBackground} componentProps={{ width, height, seed: 1 }} />
+      <SpaceBackgroundHost width={width} height={height} seed={1} />
       <View style={styles.content}>
         <Text variant='displayMedium' style={styles.title}>
           Asteroids

@@ -66,7 +66,7 @@ const PALETTE_BRIGHT: [number, number, number][] = [
 // CSSStyleDeclaration", confirmed via bisection down to two bare <SkiaGate> calls with zero other
 // content). SpaceBackground.tsx wraps this in its own Canvas for screens with nothing else Skia
 // related (e.g. the title screen); GameBoard.tsx composes it directly inside its own single Canvas
-// alongside the game entities, so /game only ever mounts one SkiaGate.
+// alongside the game entities, so /game only ever mounts one Skia host.
 export default function Starfield({ width, height, seed = 0 }: Props) {
   const stars1 = useMemo(() => generateStars(width, height, 100, [0.5, 1.0], [0.12, 0.38], seed * 1, PALETTE_TINY), [width, height, seed])
   const stars2 = useMemo(() => generateStars(width, height, 40, [1.0, 2.0], [0.28, 0.58], seed * 3, PALETTE_MED), [width, height, seed])

@@ -6,7 +6,7 @@ import { BULLET_RADIUS, SHIP_RADIUS } from '@/constants/game'
 import { seededRandom } from '@/engine/asteroids'
 import type { AsteroidsGameState, AsteroidState, ShipState } from '@/engine/types'
 
-interface Props {
+export interface GameBoardProps {
   state: AsteroidsGameState
   width: number
   height: number
@@ -78,7 +78,7 @@ function ShipShape({ ship, tick }: { ship: ShipState; tick: number }) {
 // CSSStyleDeclaration" from deep inside Skia's own Canvas implementation (confirmed via extensive
 // bisection: identical content, only the array-vs-object style shape differed between a crashing
 // and a working repro). Width/height are folded into the object below instead.
-export default function GameBoard({ state, width, height, seed }: Props) {
+export default function GameBoard({ state, width, height, seed }: GameBoardProps) {
   return (
     <Canvas style={{ position: 'absolute', left: 0, top: 0, width, height }} pointerEvents='none'>
       <Starfield width={width} height={height} seed={seed} />

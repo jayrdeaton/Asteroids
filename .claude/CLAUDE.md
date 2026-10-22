@@ -4,7 +4,7 @@ This file provides guidance to Claude Code when working in this repository.
 
 # Asteroids
 
-A two-player, one-device split-screen Asteroids-style arcade game (Expo/React Native, Skia-rendered), with competitive and cooperative modes. Part of the `@rific`/`@tastic`/InfiniteToken app ecosystem — depends on `@rific/auto-paper`, `@rific/feedback-press`, `@rific/focus-chain`, `@rific/splash-gate`, `@rific/toaster`, `@rific/updater`, plus `@tastic/achievements`, `@tastic/core`, `@tastic/edge-guard`, `@tastic/hud`, `@tastic/physics`, `@tastic/profile`, `@tastic/split-screen`, `@tastic/sprites`. `src/components/SpaceBackground.tsx` reuses HexFleet's own space-background component/approach.
+A two-player, one-device split-screen Asteroids-style arcade game (Expo/React Native, Skia-rendered), with competitive and cooperative modes. Part of the `@rific`/`@tastic`/InfiniteToken app ecosystem — depends on `@rific/auto-paper`, `@rific/feedback-press`, `@rific/focus-chain`, `@rific/gestures`, `@rific/splash-gate`, `@rific/toaster`, `@rific/updater`, plus `@tastic/achievements`, `@tastic/core`, `@tastic/edge-guard`, `@tastic/hud`, `@tastic/physics`, `@tastic/profile`, `@tastic/split-screen`, `@tastic/sprites`. `src/components/SpaceBackground.tsx` reuses HexFleet's own space-background component/approach.
 
 **Expo has changed.** Read the exact versioned docs for this app's installed SDK before writing any code — don't rely on general Expo knowledge.
 
@@ -48,3 +48,7 @@ src/
 ## Deferred (flagged, not forgotten)
 
 Lobby, achievements wiring, and profile selection are deferred past the initial vertical slice — see project history for what's built vs. planned.
+
+## Skia host pair (2026-10-17)
+
+`GameBoard`, `SpaceBackground` load through the fleet's host pair, the one way to load Skia (React-Native-Hud's CLAUDE.md, "One way to load Skia"): `GameBoardHost.tsx` renders `GameBoard` directly, so native draws on the first frame, and `GameBoardHost.web.tsx` is a module-scope `lazy(() => loadSkiaWeb().then(() => import('./GameBoard')))` inside a `Suspense`, so Skia is only evaluated once CanvasKit has loaded. The host files are carbon copies of BoxHockey's, Pong's and AirHockey's `BoardHost` pair with the name swapped. `loadSkiaWeb` comes from `@tastic/hud/skia` (never the bare `@tastic/hud`, so the host files match across the fleet) and fetches `public/canvaskit.wasm` from `<baseUrl>/canvaskit.wasm`. This replaced `SkiaGate` (`@tastic/hud/skia-gate`), which hud 0.24.0 removed. Import the host, never the Skia component itself, everywhere else; a test that imports a native host imports Skia, which throws under Jest, so mock the host. Grepping a web bundle for `canvaskit` proves nothing: check a Skia screen in a browser. /game still mounts only one host (GameBoard draws the starfield inside its own Canvas), as before.
