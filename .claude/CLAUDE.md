@@ -52,3 +52,14 @@ Lobby, achievements wiring, and profile selection are deferred past the initial 
 ## Skia host pair (2026-10-17)
 
 `GameBoard`, `SpaceBackground` load through the fleet's host pair, the one way to load Skia (React-Native-Hud's CLAUDE.md, "One way to load Skia"): `GameBoardHost.tsx` renders `GameBoard` directly, so native draws on the first frame, and `GameBoardHost.web.tsx` is a module-scope `lazy(() => loadSkiaWeb().then(() => import('./GameBoard')))` inside a `Suspense`, so Skia is only evaluated once CanvasKit has loaded. The host files are carbon copies of BoxHockey's, Pong's and AirHockey's `BoardHost` pair with the name swapped. `loadSkiaWeb` comes from `@tastic/hud/skia` (never the bare `@tastic/hud`, so the host files match across the fleet) and fetches `public/canvaskit.wasm` from `<baseUrl>/canvaskit.wasm`. This replaced `SkiaGate` (`@tastic/hud/skia-gate`), which hud 0.24.0 removed. Import the host, never the Skia component itself, everywhere else; a test that imports a native host imports Skia, which throws under Jest, so mock the host. Grepping a web bundle for `canvaskit` proves nothing: check a Skia screen in a browser. /game still mounts only one host (GameBoard draws the starfield inside its own Canvas), as before.
+
+## Expo SDK 58 (2026-12-29)
+
+Moved from SDK 57 for the fix below (safe-area-context 5.7 can't measure the dots), with every dependency on the latest the SDK and ESLint's plugins allow, as in the rest of the fleet (React Native 0.88.2, React 19.3, Reanimated 4.7.1, gesture-handler 3.3, Skia 2.14, `@tastic/hud` 0.54) and Jest 30 with `@react-native/jest-preset`. `plugins/withSceneDelegate.js` is gone, as SDK 58's template does its job. It needs a new native build.
+
+## iPad window buttons (2026-12-29)
+
+In an iPad window (iPadOS 26 and later) the app starts under the system's own close, minimize and full screen dots, which cover the top left corner and take its taps. The plain safe area leaves them out; `useSafeAreaInsets({ cornerAdaptation: 'vertical' })` includes them, on Expo SDK 58's safe-area-context (5.11) only. `src/components/WindowSafeArea.tsx`, just inside `SafeAreaProvider`, moves the safe area's top below them for every screen, the packages' included. It moves only for a difference of 24 points or more, since a full screen app is asked for about 9 for its rounded corners. **So place anything at the top by `useSafeAreaInsets`, never by a fixed number.** The measurements are in HexFleet's notes, where this came from.
+
+- Player 2's controls (`ShipControls`) and the score line (`game.tsx`) sat at fixed heights, with the rotate button right under the dots. Both now start from the safe area, so they also clear the status bar.
+- **Checked** on the iPad simulator, full screen and in a window, by running this app's JavaScript in another Tastic game's Release build, and on the web. Not run as a native build of its own.

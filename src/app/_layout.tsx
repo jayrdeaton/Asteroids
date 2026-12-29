@@ -6,6 +6,8 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler'
 import { MD3DarkTheme, PaperProvider } from 'react-native-paper'
 import { SafeAreaProvider } from 'react-native-safe-area-context'
 
+import { WindowSafeArea } from '@/components/WindowSafeArea'
+
 const SCREEN_BACKGROUND = '#000'
 
 // Minimal provider stack for the first playable vertical slice — a fixed dark theme, no persisted
@@ -24,12 +26,14 @@ export default function RootLayout() {
   return (
     <GestureHandlerRootView style={styles.fill}>
       <SafeAreaProvider>
-        <PaperProvider theme={MD3DarkTheme}>
-          <ThemeProvider value={navigationTheme}>
-            <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: SCREEN_BACKGROUND } }} />
-          </ThemeProvider>
-          <StatusBar style='light' />
-        </PaperProvider>
+        <WindowSafeArea>
+          <PaperProvider theme={MD3DarkTheme}>
+            <ThemeProvider value={navigationTheme}>
+              <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: SCREEN_BACKGROUND } }} />
+            </ThemeProvider>
+            <StatusBar style='light' />
+          </PaperProvider>
+        </WindowSafeArea>
       </SafeAreaProvider>
     </GestureHandlerRootView>
   )

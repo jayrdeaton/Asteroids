@@ -3,6 +3,7 @@ import { router, useLocalSearchParams } from 'expo-router'
 import { useMemo } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { Button, Text } from 'react-native-paper'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import GameBoardHost from '@/components/GameBoardHost'
 import ShipControls from '@/components/ShipControls'
@@ -19,6 +20,7 @@ export default function Game() {
   const { mode: modeParam } = useLocalSearchParams<{ mode?: string }>()
   const mode = useMemo(() => parseMode(modeParam), [modeParam])
   const { width, height } = useSettledWindowDimensions()
+  const { top } = useSafeAreaInsets()
 
   const { state, setHeld, restart } = useAsteroidsGameState(mode, width, height, COLORS)
 
@@ -27,7 +29,7 @@ export default function Game() {
       {/* The only Skia host on this screen: GameBoard draws the starfield inside its own Canvas (see GameBoard.tsx / Starfield.tsx). */}
       <GameBoardHost state={state} width={width} height={height} seed={2} />
 
-      <View style={styles.hud} pointerEvents='none'>
+      <View style={[styles.hud, { paddingTop: top + 60 }]} pointerEvents='none'>
         {mode === 'competitive' ? (
           <>
             <Text style={[styles.hudText, { color: COLORS[2] }]}>P2 lives: {state.ships[2].lives}</Text>
@@ -74,7 +76,7 @@ function outcomeLabel(outcome: MatchOutcome, mode: GameMode): string {
 
 const styles = StyleSheet.create({
   fill: { backgroundColor: '#070d18', flex: 1 },
-  hud: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between', left: 0, paddingHorizontal: 16, paddingTop: 60, position: 'absolute', right: 0, top: 0 },
+  hud: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between', left: 0, paddingHorizontal: 16, position: 'absolute', right: 0, top: 0 },
   hudText: { color: '#fff' },
   overlay: { alignItems: 'center', backgroundColor: 'rgba(0,0,0,0.7)', bottom: 0, gap: 16, justifyContent: 'center', left: 0, position: 'absolute', right: 0, top: 0 },
   overlayButtons: { flexDirection: 'row', gap: 12 },

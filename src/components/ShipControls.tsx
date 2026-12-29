@@ -1,4 +1,5 @@
 import { StyleSheet, Text, View } from 'react-native'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import type { ControlAction, Player } from '@/engine/types'
 
@@ -41,8 +42,9 @@ function ControlButton({ action, glyph, color, onHeldChange, player, extraStyle 
 // physics tick via onHeldChange -> useAsteroidsGameState's setHeld; never triggers a React
 // re-render on press. Only the physics tick's own setState does that, at 60fps.
 export default function ShipControls({ player, color, onHeldChange, edge }: Props) {
+  const { top } = useSafeAreaInsets()
   return (
-    <View style={[styles.row, edge === 'top' ? styles.top : styles.bottom]} pointerEvents='box-none'>
+    <View style={[styles.row, edge === 'top' ? { top: top + 12 } : styles.bottom]} pointerEvents='box-none'>
       <ControlButton action='rotateCCW' glyph='↺' color={color} onHeldChange={onHeldChange} player={player} />
       <ControlButton action='thrust' glyph='▲' color={color} onHeldChange={onHeldChange} player={player} extraStyle={styles.thrust} />
       <ControlButton action='fire' glyph='●' color={color} onHeldChange={onHeldChange} player={player} extraStyle={styles.fire} />
@@ -67,6 +69,5 @@ const styles = StyleSheet.create({
   fire: { marginHorizontal: 4 },
   glyph: { color: '#fff', fontSize: 22 },
   row: { flexDirection: 'row', gap: 12, justifyContent: 'center', paddingHorizontal: 16, position: 'absolute' },
-  thrust: { marginHorizontal: 4 },
-  top: { top: 12 }
+  thrust: { marginHorizontal: 4 }
 })
